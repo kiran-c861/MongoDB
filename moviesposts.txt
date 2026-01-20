@@ -1,0 +1,39 @@
+Atlas atlas-76g27v-shard-0 [primary] mongo_practice> db.posts.find()
+[
+  {
+    _id: ObjectId('695cd6ab9ea05070061e262f'),
+    username: 'GoodGuyGreg',
+    title: ' Passes out ata party',
+    body: 'Wakes up early and cleans house'
+  },
+  {
+    _id: ObjectId('695cd7109ea05070061e2630'),
+    username: 'GoodGuyGreg',
+    title: 'Steals ypue identity',
+    body: 'Raises you a Pull Request'
+  },
+  {
+    _id: ObjectId('695cd7419ea05070061e2631'),
+    username: 'GoodGuyGreg',
+    title: 'Reports a Bug in your code',
+    body: 'Sends you a pull request'
+  },
+  {
+    _id: ObjectId('695cd7de9ea05070061e2632'),
+    username: 'ScumbagSteve',
+    title: 'Borrows something',
+    body: 'sells it'
+  },
+  {
+    _id: ObjectId('695cd8019ea05070061e2633'),
+    username: 'ScumbagSteve',
+    title: 'Borrows everything',
+    body: 'The end'
+  },
+  {
+    _id: ObjectId('695cd82f9ea05070061e2634'),
+    username: 'ScumbagSteve',
+    title: 'Forks  your repo on github',
+    body: 'Sets to private'
+  }
+]       
