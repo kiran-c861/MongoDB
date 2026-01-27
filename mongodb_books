@@ -1,0 +1,407 @@
+Atlas atlas-76g27v-shard-0 [primary] library_managment>         year: 1925,db.books.insertMany([
+... ...     {
+... ...         title: "To Kill a Mockingbird",
+... ...         author: "Harper Lee",
+... ...         year: 1960,
+... ...         genres: ["Fiction", "Southern Gothic", "Bildungsroman"],
+... ...         ratings: 4.8
+... ...     },
+... ...     {
+... ...         title: "1984",
+... ...         author: "George Orwell",
+... ...         year: 1949,
+... ...         genres: ["Dystopian", "Political Fiction", "Science Fiction"],
+... ...         ratings: 4.7
+... ...     },
+... ...     {
+... ...         title: "Pride and Prejudice",
+... ...         author: "Jane Austen",
+... ...         year: 1813,
+... ...         genres: ["Romance", "Fiction"],
+... ...         ratings: 4.5
+... ...     },
+... ...     {
+... ...         title: "The Hobbit",
+... ...         author: "J.R.R. Tolkien",
+... ...         year: 1937,
+... ...         genres: ["Fantasy", "Adventure"],
+
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.insertMany([
+...   {
+...     title: "To Kill a Mockingbird",
+...     author: "Harper Lee",
+...     year: 1960,
+...     genres: ["Fiction", "Southern Gothic", "Bildungsroman"],
+...     ratings: 4.8
+...   },
+...   {
+...     title: "1984",
+...     author: "George Orwell",
+...     year: 1949,
+...     genres: ["Dystopian", "Political Fiction", "Science Fiction"],
+...     ratings: 4.7
+...   },
+...   {
+...     title: "Pride and Prejudice",
+...     author: "Jane Austen",
+...     year: 1813,
+...     genres: ["Romance", "Fiction"],
+...     ratings: 4.5
+...   },
+...   {
+...     title: "The Hobbit",
+...     author: "J.R.R. Tolkien",
+...     year: 1937,
+...     genres: ["Fantasy", "Adventure"],
+...     ratings: 4.8
+...   },
+...   {
+...     title: "The Catcher in the Rye",
+...     author: "J.D. Salinger",
+...     year: 1951,
+...     genres: ["Fiction", "Realism"],
+...     ratings: 4.3
+...   },
+...   {
+...     title: "The Great Gatsby",
+...     author: "F. Scott Fitzgerald",
+...     year: 1925,
+...     genres: ["Tragedy", "Fiction"],
+...     ratings: 4.4
+...   }
+... ]);
+...
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('69787ce295f53808481e2621'),
+    '1': ObjectId('69787ce295f53808481e2622'),
+    '2': ObjectId('69787ce295f53808481e2623'),
+    '3': ObjectId('69787ce295f53808481e2624'),
+    '4': ObjectId('69787ce295f53808481e2625'),
+    '5': ObjectId('69787ce295f53808481e2626')
+  }
+}
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.find().pretty
+[Function: pretty] {
+  returnType: 'this',
+  serverVersions: [ '0.0.0', '999.999.999' ],
+  apiVersions: [ 0, Infinity ],
+  topologies: [ 'ReplSet', 'Sharded', 'LoadBalanced', 'Standalone' ],
+  returnsPromise: false,
+  deprecated: false,
+  platforms: [ 'Compass', 'Browser', 'CLI' ],
+  isDirectShellCommand: false,
+  acceptsRawInput: false,
+  shellCommandCompleter: undefined,
+  newShellCommandCompleter: undefined,
+  help: [Function (anonymous)] Help
+}
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.find({ author: "J.R.R. Tolkien" }).pretty()
+[
+  {
+    _id: ObjectId('69787ce295f53808481e2624'),
+    title: 'The Hobbit',
+    author: 'J.R.R. Tolkien',
+    year: 1937,
+    genres: [ 'Fantasy', 'Adventure' ],
+    ratings: 4.8
+  }
+]
+Atlas atlas-76g27v-shard-0 [primary] library_managment> b.books.find({ genres: "Fiction" }).pretty()
+ReferenceError: b is not defined
+Atlas atlas-76g27v-shard-0 [primary] library_managment> books.find({ genres: "Fiction" }).pretty()
+ReferenceError: books is not defined
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.find({ genres: "Fiction" }).pretty()
+[
+  {
+    _id: ObjectId('69787ce295f53808481e2621'),
+    title: 'To Kill a Mockingbird',
+    author: 'Harper Lee',
+    year: 1960,
+    genres: [ 'Fiction', 'Southern Gothic', 'Bildungsroman' ],
+    ratings: 4.8
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2623'),
+    title: 'Pride and Prejudice',
+    author: 'Jane Austen',
+    year: 1813,
+    genres: [ 'Romance', 'Fiction' ],
+    ratings: 4.5
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2625'),
+    title: 'The Catcher in the Rye',
+    author: 'J.D. Salinger',
+    year: 1951,
+    genres: [ 'Fiction', 'Realism' ],
+    ratings: 4.3
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2626'),
+    title: 'The Great Gatsby',
+    author: 'F. Scott Fitzgerald',
+    year: 1925,
+    genres: [ 'Tragedy', 'Fiction' ],
+    ratings: 4.4
+  }
+]
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.find({ year: { $lt: 1950 } }).pretty()
+[
+  {
+    _id: ObjectId('69787ce295f53808481e2622'),
+    title: '1984',
+    author: 'George Orwell',
+    year: 1949,
+    genres: [ 'Dystopian', 'Political Fiction', 'Science Fiction' ],
+    ratings: 4.7
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2623'),
+    title: 'Pride and Prejudice',
+    author: 'Jane Austen',
+    year: 1813,
+    genres: [ 'Romance', 'Fiction' ],
+    ratings: 4.5
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2624'),
+    title: 'The Hobbit',
+    author: 'J.R.R. Tolkien',
+    year: 1937,
+    genres: [ 'Fantasy', 'Adventure' ],
+    ratings: 4.8
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2626'),
+    title: 'The Great Gatsby',
+    author: 'F. Scott Fitzgerald',
+    year: 1925,
+    genres: [ 'Tragedy', 'Fiction' ],
+    ratings: 4.4
+  }
+]
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.find({ ratings: { $gte: 4.5 } }).pretty()
+[
+  {
+    _id: ObjectId('69787ce295f53808481e2621'),
+    title: 'To Kill a Mockingbird',
+    author: 'Harper Lee',
+    year: 1960,
+    genres: [ 'Fiction', 'Southern Gothic', 'Bildungsroman' ],
+    ratings: 4.8
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2622'),
+    title: '1984',
+    author: 'George Orwell',
+    year: 1949,
+    genres: [ 'Dystopian', 'Political Fiction', 'Science Fiction' ],
+    ratings: 4.7
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2623'),
+    title: 'Pride and Prejudice',
+    author: 'Jane Austen',
+    year: 1813,
+    genres: [ 'Romance', 'Fiction' ],
+    ratings: 4.5
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2624'),
+    title: 'The Hobbit',
+    author: 'J.R.R. Tolkien',
+    year: 1937,
+    genres: [ 'Fantasy', 'Adventure' ],
+    ratings: 4.8
+  }
+]
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.updateOne(
+... { title: "The Great Gatsby" },
+... { $set: { ratings: 4.6 } }
+... )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.updateOne(
+... { title: "To Kill a Mockingbird" },
+... { $push: { genres: "Classic" } }
+... )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.updateOne(
+...   { title: "1984" },
+...   { $set: { availableCopies: 10 } }
+... )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.find({ genres: "Fantasy" }).pretty()
+[
+  {
+    _id: ObjectId('69787ce295f53808481e2624'),
+    title: 'The Hobbit',
+    author: 'J.R.R. Tolkien',
+    year: 1937,
+    genres: [ 'Fantasy', 'Adventure' ],
+    ratings: 4.8
+  }
+]
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.find({
+...   $and: [
+...     { genres: "Fiction" },
+...     { genres: { $ne: "Romance" } }
+...   ]
+... }).pretty()
+[
+  {
+    _id: ObjectId('69787ce295f53808481e2621'),
+    title: 'To Kill a Mockingbird',
+    author: 'Harper Lee',
+    year: 1960,
+    genres: [ 'Fiction', 'Southern Gothic', 'Bildungsroman', 'Classic' ],
+    ratings: 4.8
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2625'),
+    title: 'The Catcher in the Rye',
+    author: 'J.D. Salinger',
+    year: 1951,
+    genres: [ 'Fiction', 'Realism' ],
+    ratings: 4.3
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2626'),
+    title: 'The Great Gatsby',
+    author: 'F. Scott Fitzgerald',
+    year: 1925,
+    genres: [ 'Tragedy', 'Fiction' ],
+    ratings: 4.6
+  }
+]
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.find({
+...   $and: [
+...     { year: { $gt: 1900 } },
+...     { $or: [{ genres: "Adventure" }, { genres: "Dystopian" }] }
+...   ]
+... }).pretty()
+[
+  {
+    _id: ObjectId('69787ce295f53808481e2622'),
+    title: '1984',
+    author: 'George Orwell',
+    year: 1949,
+    genres: [ 'Dystopian', 'Political Fiction', 'Science Fiction' ],
+    ratings: 4.7,
+    availableCopies: 10
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2624'),
+    title: 'The Hobbit',
+    author: 'J.R.R. Tolkien',
+    year: 1937,
+    genres: [ 'Fantasy', 'Adventure' ],
+    ratings: 4.8
+  }
+]
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.find({ ratings: { $gte: 4.5, $lte: 4.9 } }).pretty()
+[
+  {
+    _id: ObjectId('69787ce295f53808481e2621'),
+    title: 'To Kill a Mockingbird',
+    author: 'Harper Lee',
+    year: 1960,
+    genres: [ 'Fiction', 'Southern Gothic', 'Bildungsroman', 'Classic' ],
+    ratings: 4.8
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2622'),
+    title: '1984',
+    author: 'George Orwell',
+    year: 1949,
+    genres: [ 'Dystopian', 'Political Fiction', 'Science Fiction' ],
+    ratings: 4.7,
+    availableCopies: 10
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2623'),
+    title: 'Pride and Prejudice',
+    author: 'Jane Austen',
+    year: 1813,
+    genres: [ 'Romance', 'Fiction' ],
+    ratings: 4.5
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2624'),
+    title: 'The Hobbit',
+    author: 'J.R.R. Tolkien',
+    year: 1937,
+    genres: [ 'Fantasy', 'Adventure' ],
+    ratings: 4.8
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2626'),
+    title: 'The Great Gatsby',
+    author: 'F. Scott Fitzgerald',
+    year: 1925,
+    genres: [ 'Tragedy', 'Fiction' ],
+    ratings: 4.6
+  }
+]
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.deleteOne({ title: "The Catcher in the Rye" })
+{ acknowledged: true, deletedCount: 1 }
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.deleteMany({ year: { $lt: 1920 } })
+{ acknowledged: true, deletedCount: 1 }
+Atlas atlas-76g27v-shard-0 [primary] library_managment> show collections
+books
+Atlas atlas-76g27v-shard-0 [primary] library_managment> db.books.find().pretty()
+[
+  {
+    _id: ObjectId('69787ce295f53808481e2621'),
+    title: 'To Kill a Mockingbird',
+    author: 'Harper Lee',
+    year: 1960,
+    genres: [ 'Fiction', 'Southern Gothic', 'Bildungsroman', 'Classic' ],
+    ratings: 4.8
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2622'),
+    title: '1984',
+    author: 'George Orwell',
+    year: 1949,
+    genres: [ 'Dystopian', 'Political Fiction', 'Science Fiction' ],
+    ratings: 4.7,
+    availableCopies: 10
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2624'),
+    title: 'The Hobbit',
+    author: 'J.R.R. Tolkien',
+    year: 1937,
+    genres: [ 'Fantasy', 'Adventure' ],
+    ratings: 4.8
+  },
+  {
+    _id: ObjectId('69787ce295f53808481e2626'),
+    title: 'The Great Gatsby',
+    author: 'F. Scott Fitzgerald',
+    year: 1925,
+    genres: [ 'Tragedy', 'Fiction' ],
+    ratings: 4.6
+  }
+]
+Atlas atlas-76g27v-shard-0 [primary] library_managment>
